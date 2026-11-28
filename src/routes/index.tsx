@@ -125,13 +125,25 @@ function Index() {
   }, [qc]);
   const navRef = useRef<HTMLDivElement>(null);
 
+  const lockRef = useRef<number>(0);
   useEffect(() => {
-    const obs = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
-      { rootMargin: `-96px 0px -${Math.max(0, window.innerHeight - 220)}px 0px` },
-    );
-    menu.forEach((c) => { const el = document.getElementById(c.id); if (el) obs.observe(el); });
-    return () => obs.disconnect();
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      if (Date.now() < lockRef.current) return;
+      const offset = (navRef.current?.parentElement?.offsetHeight ?? 60) + 40;
+      let current = menu[0]?.id ?? "";
+      for (const c of menu) {
+        const el = document.getElementById(c.id);
+        if (el && el.getBoundingClientRect().top <= offset) current = c.id;
+      }
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = menu[menu.length - 1]?.id ?? current;
+      setActive(current);
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => { window.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); };
   }, [menu]);
 
   useEffect(() => {
@@ -153,6 +165,8 @@ function Index() {
     if (id === "main-content") {
       el.focus({ preventScroll: true });
     } else {
+      lockRef.current = Date.now() + 1200;
+      window.setTimeout(() => window.dispatchEvent(new Event("scroll")), 1250);
       setActive(id);
       if (window.location.hash !== `#${id}`) {
         window.history.replaceState(null, "", `#${id}`);
