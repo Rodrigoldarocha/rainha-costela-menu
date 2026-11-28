@@ -59,10 +59,10 @@ const Item = memo(function Item({ item }: { item: MenuItem }) {
   return (
     <li className={`menu-item ${isSignature ? "menu-item-signature" : ""}`}>
       {isSignature && (
-        <span className="mb-2 inline-block text-xs font-medium uppercase text-gold">Especialidade da Rainha</span>
+        <span className="mb-2 block text-xs font-medium uppercase text-gold">Especialidade da Rainha</span>
       )}
-      {item.tag && (
-        <span className="mb-1.5 inline-block text-xs font-medium uppercase text-gold">{item.tag}</span>
+      {item.tag && !(isSignature && item.tag === "Especial") && (
+        <span className="mb-1.5 block text-xs font-medium uppercase text-gold">{item.tag}</span>
       )}
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3 gap-y-1">
         <h4 className="min-w-0 font-serif text-xl leading-snug font-semibold text-foreground text-pretty break-words">{primaryName}</h4>
@@ -207,7 +207,7 @@ function Index() {
       >
         Pular para o cardápio
       </a>
-      <header className="brand-stage px-5 py-5 text-center sm:px-8 sm:py-12">
+      <header className="brand-stage px-5 pt-4 pb-3 text-center sm:px-8 sm:py-12">
         <img
           src={logo.url}
           alt="Emblema Rainha da Costela: coroa e monograma RC"
@@ -215,7 +215,7 @@ function Index() {
           height={1254}
           decoding="async"
           fetchPriority="high"
-          className="mx-auto block size-20 object-contain sm:size-36"
+          className="mx-auto block size-16 object-contain sm:size-36"
         />
         <h1 className="mt-3 font-display text-[2rem] font-semibold leading-tight text-foreground sm:mt-4 sm:text-5xl">
           Rainha da Costela
@@ -225,18 +225,18 @@ function Index() {
           <MapPin className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
           <span className="min-w-0">{ADDRESS}</span>
         </p>
-        <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
+        <p className="mx-auto mt-3 hidden max-w-md text-sm leading-relaxed text-muted-foreground sm:block">
           Preparo artesanal e fogo lento. Aprecie sem pressa.
         </p>
-        <Button asChild variant="link" className="mt-1 min-h-11 text-gold-soft sm:mt-3">
+        <Button asChild variant="link" className="mt-3 hidden min-h-11 text-gold-soft sm:inline-flex">
           <a href="#main-content" onClick={(e) => { e.preventDefault(); scrollToSection("main-content"); }}>Cardápio <ArrowDown aria-hidden="true" /></a>
         </Button>
       </header>
 
-      <div className="menu-intro mx-auto grid max-w-6xl gap-4 px-5 py-5 sm:grid-cols-[minmax(0,1fr)_minmax(280px,420px)] sm:items-center sm:px-8 sm:py-9">
+      <div className="menu-intro mx-auto grid max-w-6xl gap-4 px-5 py-4 sm:grid-cols-[minmax(0,1fr)_minmax(280px,420px)] sm:items-center sm:px-8 sm:py-9">
         <div className="min-w-0">
-          <h2 className="font-display text-3xl font-semibold text-foreground sm:text-4xl">Cardápio</h2>
-          <div className="mt-3 h-px w-12 bg-gold" aria-hidden="true" />
+          <h2 className="sr-only font-display text-3xl font-semibold text-foreground sm:not-sr-only sm:text-4xl">Cardápio</h2>
+          <div className="mt-3 hidden h-px w-12 bg-gold sm:block" aria-hidden="true" />
         </div>
         <div className="relative min-w-0">
           <Search className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-gold" aria-hidden="true" />
@@ -252,7 +252,7 @@ function Index() {
       </div>
 
       <nav aria-label="Categorias" className="category-bar sticky top-0 z-20 border-y border-border bg-background/95 backdrop-blur-md">
-        <div ref={navRef} className="no-scrollbar mx-auto flex max-w-6xl gap-2 overflow-x-auto px-5 py-3 sm:px-8">
+        <div ref={navRef} className="no-scrollbar mx-auto flex max-w-6xl gap-2 overflow-x-auto px-5 py-2 sm:px-8 sm:py-3">
           {filteredMenu.map((c) => (
             <button
               key={c.id}
@@ -260,7 +260,7 @@ function Index() {
               data-id={c.id}
               onClick={() => scrollToSection(c.id)}
               aria-current={active === c.id ? "true" : undefined}
-              className={`shrink-0 min-h-11 rounded-md border border-transparent px-4 py-3 text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
+              className={`shrink-0 min-h-11 rounded-md border border-transparent px-3.5 py-2.5 sm:px-4 text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
                 active === c.id ? "border-gold/35 bg-gold/10 text-gold-soft" : "text-muted-foreground hover:bg-card hover:text-foreground"
               }`}
             >
@@ -274,8 +274,8 @@ function Index() {
         {filteredMenu.length === 0 ? (
           <p className="py-16 text-center text-muted-foreground">Cardápio indisponível no momento.</p>
         ) : filteredMenu.map((c) => (
-          <section key={c.id} id={c.id} className="menu-section scroll-mt-24 pt-9 sm:pt-12">
-            <div className="mb-5 border-b border-border pb-5 sm:mb-6">
+          <section key={c.id} id={c.id} className="menu-section scroll-mt-20 pt-7 sm:pt-12">
+            <div className="mb-4 border-b border-border pb-3 sm:mb-6 sm:pb-5">
               <h2 className="font-display text-2xl font-semibold leading-snug text-gold-soft sm:text-3xl">{c.title}</h2>
               {c.note && <p className="mt-4 font-serif text-base italic text-muted-foreground">* {c.note}</p>}
             </div>
@@ -285,7 +285,7 @@ function Index() {
                   {g.title && (
                     <h3 className="mb-4 text-sm font-semibold text-muted-foreground">{g.title}</h3>
                   )}
-                  <ul className="grid auto-rows-fr grid-cols-1 gap-3 md:grid-cols-2 md:gap-4">
+                  <ul className="grid grid-cols-1 gap-3 md:auto-rows-fr md:grid-cols-2 md:gap-4">
                     {g.items.map((it) => <Item key={it.id} item={it} />)}
                   </ul>
                 </div>
@@ -301,7 +301,7 @@ function Index() {
           size="icon"
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}
-          className="back-to-top fixed z-30 size-12 rounded-md border-gold/40 bg-background text-gold-soft"
+          className="back-to-top fixed z-30 size-10 rounded-full shadow-lg sm:size-12 border-gold/40 bg-background text-gold-soft"
           aria-label="Voltar ao topo"
         >
           <ArrowUp aria-hidden="true" />

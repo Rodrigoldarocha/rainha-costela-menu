@@ -137,6 +137,7 @@
 }
 
 .menu-item {
+  -webkit-tap-highlight-color: transparent;
   min-width: 0;
   padding: 1.25rem;
   border: 1px solid var(--border);
@@ -166,4 +167,8 @@
     outline: 2px solid var(--gold);
     outline-offset: 2px;
   }
+}
+@media (max-width: 639px) {
+  .menu-item { padding: 1rem 1.125rem; }
+  .category-bar > div { mask-image: linear-gradient(to right, #000 85%, transparent); }
 }
