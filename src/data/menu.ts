@@ -59,10 +59,10 @@ export async function fetchMenu(): Promise<Category[]> {
   ]);
   if (cats.error) throw cats.error;
   if (prods.error) throw prods.error;
-  return cats.data
+  return (cats.data ?? [])
     .map((c) => {
       const groups: MenuGroup[] = [];
-      for (const p of prods.data.filter((p) => p.category_id === c.id)) {
+      for (const p of (prods.data ?? []).filter((p) => p.category_id === c.id)) {
         const name = sanitizeMenuText(p.name, 120);
         if (!name) continue;
         const title = sanitizeMenuText(p.group_name, 60);

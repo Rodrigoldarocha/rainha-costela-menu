@@ -201,12 +201,13 @@ function Index() {
           }),
         }}
       />
-      <a
-        href="#main-content"
+      <button
+        type="button"
+        onClick={() => scrollToSection("main-content")}
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-sm focus:bg-background focus:px-3 focus:py-2 focus:text-sm focus:text-foreground focus:ring-2 focus:ring-gold"
       >
         Pular para o cardápio
-      </a>
+      </button>
       <header className="brand-stage px-5 py-5 text-center sm:px-8 sm:py-12">
         <img
           src={logo.url}
@@ -270,7 +271,7 @@ function Index() {
         </div>
       </nav>
 
-      <main id="main-content" className="mx-auto max-w-6xl px-5 pb-16 sm:px-8 sm:pb-20">
+      <main id="main-content" tabIndex={-1} className="mx-auto max-w-6xl px-5 pb-16 sm:px-8 sm:pb-20 outline-none">
         {filteredMenu.length === 0 ? (
           <p className="py-16 text-center text-muted-foreground">Cardápio indisponível no momento.</p>
         ) : filteredMenu.map((c) => (
