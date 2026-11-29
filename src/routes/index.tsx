@@ -161,10 +161,15 @@ function Index() {
     const el = document.getElementById(id);
     if (!el) return;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    el.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+    const behavior = reducedMotion ? "auto" : "smooth";
     if (id === "main-content") {
+      el.scrollIntoView({ behavior, block: "start" });
       el.focus({ preventScroll: true });
     } else {
+      const nav = document.querySelector('nav[aria-label="Categorias"]') as HTMLElement | null;
+      const navHeight = nav?.getBoundingClientRect().height ?? 0;
+      el.style.scrollMarginTop = `${navHeight + 12}px`;
+      el.scrollIntoView({ behavior, block: "start" });
       lockRef.current = Date.now() + 1200;
       window.setTimeout(() => window.dispatchEvent(new Event("scroll")), 1250);
       setActive(id);
