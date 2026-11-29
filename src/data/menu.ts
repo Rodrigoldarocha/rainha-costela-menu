@@ -59,6 +59,7 @@ export async function fetchMenu(): Promise<Category[]> {
   ]);
   if (cats.error) throw cats.error;
   if (prods.error) throw prods.error;
+  const usedSlugs = new Set<string>();
   return (cats.data ?? [])
     .map((c) => {
       const groups: MenuGroup[] = [];
@@ -76,10 +77,12 @@ export async function fetchMenu(): Promise<Category[]> {
           price: formatPrice(p.price),
         });
       }
-      const slug =
+      let slug =
         String(c.slug)
           .toLowerCase()
-          .replace(/[^a-z0-9-]/g, "") || c.id;
+          .replace(/[^a-z0-9-]/g, "") || String(c.id);
+      if (usedSlugs.has(slug)) slug = `${slug}-${usedSlugs.size + 1}`;
+      usedSlugs.add(slug);
       return {
         id: slug,
         label: sanitizeMenuText(c.label, 40) ?? "",
