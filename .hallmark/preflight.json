@@ -1,0 +1,25 @@
+{
+  "scanned": "2026-12-03",
+  "findings": {
+    "fonts": "Lora (display/serif) + Manrope (sans), loaded via fonts.googleapis.com in src/routes/__root.tsx:101; tokens --font-display/--font-serif/--font-sans in src/styles.css:68-70",
+    "palette": "OKLCH tokens in src/styles.css:81-106; background oklch(0.173 0 0), card oklch(0.234 0.011 74.5), primary/gold oklch(0.675 0.122 76.8), gold-soft oklch(0.827 0.098 83.5), foreground oklch(0.956 0.012 79.8). User pins this palette.",
+    "motion": "CSS transitions on color/border; prefers-reduced-motion guard for smooth scroll in src/styles.css:126-129; scrollIntoView honors reduced motion in src/routes/index.tsx:150-152,163-164",
+    "spacing": "Tailwind v4 default scale, no custom spacing config; site uses px-5/sm:px-8 and max-w-6xl",
+    "framework": "TanStack Start + React 19 + Vite 8 + Tailwind v4; menu data and live updates via Supabase in src/data/menu.ts and src/routes/index.tsx:119-125",
+    "house_rules": "src/routes/index.tsx and src/data/menu.ts: keep data loading and search untouched; src/styles.css: semantic OKLCH tokens; README: no photos, illustrations, emoji, cart, orders, payments or WhatsApp",
+    "product": "Live app https://rainha-costela-menu.lovable.app fetched; real logo emblema-coroa-rc.png; real categories, dishes, descriptions, prices and address",
+    "brand": "Brand homepage not found (web search unavailable, HTTP 402). Palette taken from project tokens, not memory."
+  },
+  "preserve": [
+    "font stack Lora + Manrope",
+    "OKLCH palette and gold anchor",
+    "Supabase menu query, search filter and category nav behavior",
+    "logo, slogan, address, all menu facts",
+    "no-photo rule"
+  ],
+  "introduce": [
+    "Hallmark shape, genre, dealt material, gates, stamp",
+    "hero and screen discipline",
+    "type hierarchy and section rhythm in the project stylesheet"
+  ]
+}

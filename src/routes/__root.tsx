@@ -10,7 +10,9 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
+import tokensCss from "../tokens.css?url";
 import appCss from "../styles.css?url";
+import baseCss from "../base.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -93,7 +95,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     links: [
       {
         rel: "stylesheet",
+        href: tokensCss,
+      },
+      {
+        rel: "stylesheet",
         href: appCss,
+      },
+      {
+        rel: "stylesheet",
+        href: baseCss,
       },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },

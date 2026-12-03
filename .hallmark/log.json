@@ -1,0 +1,35 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "page",
+  "shape": "Index-First (Letter draw swapped)",
+  "genre": "editorial",
+  "theme": "Specimen (deal 2/3, seed rainha-costela-card-pio-e20e·dbc3f661·2026-12-03·r0)",
+  "axes": "dark/high-contrast-serif/gold",
+  "hero": "Index (swapped from Corridor)",
+  "nav": "search-led bar kept",
+  "footer": "mast",
+  "imagery": "none",
+  "photos": [],
+  "entry": "ruled price index with a search-led sticky nav",
+  "fingerprint": "Bottom-aligned|Single column|Hairline|Outlined|None|None",
+  "sections": [
+   "Hero",
+   "Busca e categorias",
+   "Pratos Principais",
+   "A Parmegiana",
+   "Caldinhos",
+   "Petiscos e Combos",
+   "Porcoes e Adicionais",
+   "Bebidas e Cervejas",
+   "Footer"
+  ],
+  "signature": "a lista de precos ruleada, com precos em algarismos tabulares",
+  "waived": [
+   "44c"
+  ],
+  "prompt": "rainha da costela; sem fotos; cliente no telefone; consultar o cardapio; mesma paleta",
+  "date": "2026-12-03"
+ }
+]
